@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "build": "tsc",
+    "postbuild": "node scripts/bundle.mjs",
     "watch": "tsc --watch",
     "typecheck": "tsc --noEmit",
     "clean": "node --input-type=commonjs -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
