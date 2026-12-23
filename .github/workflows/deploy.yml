@@ -1,0 +1,77 @@
+# ============================================================================
+# Despliegue automático de Todo App Pro en GitHub Pages
+# ----------------------------------------------------------------------------
+# Patrón oficial de GitHub Actions para Pages:
+#   checkout → setup-node → npm install → npm run build → upload → deploy
+#
+# Claves de la arquitectura:
+# - `dist/` está ignorado por Git, pero se genera AQUÍ antes de empaquetar,
+#   por lo que el artefacto publicado sí incluye el JavaScript compilado.
+# - Se publica la RAÍZ del proyecto (path: ".") porque index.html referencia
+#   ./styles.css y ./dist/main.js con rutas relativas: funciona igual en
+#   usuario.github.io y en usuario.github.io/mi-repo/ sin reescribir nada.
+# ============================================================================
+name: "Deploy · Todo App Pro → GitHub Pages"
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Permisos oficiales mínimos para desplegar en GitHub Pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Un despliegue simultáneo como máximo; no cancelar ejecuciones en curso
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Compilar TypeScript y empaquetar el sitio
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js 22 (LTS)
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Instalar dependencias
+        run: npm install
+
+      - name: Compilar TypeScript (genera ./dist)
+        run: npm run build
+
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          # Activa Pages automáticamente si aún no está habilitado en el repo
+          enablement: true
+
+      - name: Aligerar el artefacto (eliminar node_modules)
+        run: rm -rf node_modules
+
+      - name: Subir la raíz del proyecto como artefacto de Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "."
+
+  deploy:
+    name: Publicar en GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Desplegar en GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
