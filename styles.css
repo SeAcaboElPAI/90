@@ -1,0 +1,489 @@
+/* ==========================================================================
+   Todo App Pro — Hoja de estilos
+   CSS3 moderno: variables custom, color-mix(), clamp(), :focus-visible,
+   grid/flex y modo claro/oscuro automático con prefers-color-scheme.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Tokens de diseño (variables CSS)
+   -------------------------------------------------------------------------- */
+:root {
+  color-scheme: light dark;
+
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --color-bg-start: #eef2fb;
+  --color-bg-end: #e2e9f7;
+  --color-surface: #ffffff;
+  --color-item: #f7f9ff;
+  --color-field: #ffffff;
+  --color-text: #1d2437;
+  --color-muted: #5c6579;
+  --color-border: #dfe5f1;
+  --color-accent: #4f63e7;
+  --color-accent-strong: #3a4ed8;
+  --color-on-accent: #ffffff;
+  --color-danger: #d64550;
+  --color-warning-text: #8a6100;
+  --color-warning-bg: #fff3d6;
+
+  --shadow-panel: 0 12px 32px rgb(29 36 55 / 0.08);
+  --shadow-pop: 0 6px 18px rgb(79 99 231 / 0.35);
+  --ring: 0 0 0 3px color-mix(in srgb, var(--color-accent) 35%, transparent);
+
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --radius-pill: 999px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg-start: #0d1220;
+    --color-bg-end: #131a2c;
+    --color-surface: #171f33;
+    --color-item: #1c2540;
+    --color-field: #10182b;
+    --color-text: #e9edf8;
+    --color-muted: #9aa5c0;
+    --color-border: #2b3554;
+    --color-accent: #7d90ff;
+    --color-accent-strong: #96a5ff;
+    --color-on-accent: #0d1220;
+    --color-danger: #ff7078;
+    --color-warning-text: #ffd479;
+    --color-warning-bg: #3a2f14;
+    --shadow-panel: 0 14px 36px rgb(0 0 0 / 0.45);
+    --shadow-pop: 0 6px 18px rgb(125 144 255 / 0.25);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. Reset ligero y base
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-text);
+  background: linear-gradient(160deg, var(--color-bg-start), var(--color-bg-end)) fixed;
+  padding: clamp(1rem, 4vw, 2.5rem) clamp(0.75rem, 4vw, 1.5rem);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-accent) 30%, transparent);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   3. Cabecera y pie de página
+   -------------------------------------------------------------------------- */
+.app-header,
+.app-main,
+.app-footer {
+  width: min(680px, 100%);
+  margin-inline: auto;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 1.4rem;
+}
+
+.app-header h1 {
+  margin: 0 0 0.3rem;
+  font-size: clamp(1.7rem, 1.2rem + 2.5vw, 2.4rem);
+  letter-spacing: -0.02em;
+}
+
+.badge-pro {
+  display: inline-block;
+  font-size: 0.42em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  vertical-align: middle;
+  padding: 0.3em 0.8em;
+  border-radius: var(--radius-pill);
+  color: var(--color-on-accent);
+  background: linear-gradient(135deg, var(--color-accent), var(--color-accent-strong));
+}
+
+.tagline {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.95rem;
+}
+
+.app-footer {
+  margin-top: 1.6rem;
+  text-align: center;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.app-footer a {
+  color: var(--color-accent);
+}
+
+.hint {
+  font-size: 0.85rem;
+}
+
+/* --------------------------------------------------------------------------
+   4. Paneles
+   -------------------------------------------------------------------------- */
+.panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-panel);
+  padding: clamp(1rem, 3vw, 1.4rem);
+}
+
+.panel + .panel {
+  margin-top: 1rem;
+}
+
+/* --------------------------------------------------------------------------
+   5. Formulario de alta
+   -------------------------------------------------------------------------- */
+.todo-form {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.todo-form input[type="text"] {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  color: inherit;
+  background: var(--color-field);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 0.7rem 0.9rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.todo-form input[type="text"]::placeholder {
+  color: var(--color-muted);
+}
+
+.todo-form input[type="text"]:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: var(--ring);
+}
+
+.btn-primary {
+  font: inherit;
+  font-weight: 600;
+  color: var(--color-on-accent);
+  background: linear-gradient(135deg, var(--color-accent), var(--color-accent-strong));
+  border: 0;
+  border-radius: var(--radius-md);
+  padding: 0.7rem 1.2rem;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-pop);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+  filter: brightness(0.95);
+}
+
+.form-error {
+  margin: 0.6rem 0 0;
+  color: var(--color-danger);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.storage-warning {
+  margin: 0.8rem 0 0;
+  padding: 0.6rem 0.8rem;
+  border-radius: var(--radius-md);
+  color: var(--color-warning-text);
+  background: var(--color-warning-bg);
+  font-size: 0.9rem;
+}
+
+/* --------------------------------------------------------------------------
+   6. Filtros (radios accesibles disfrazados de píldoras)
+   -------------------------------------------------------------------------- */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  border: 0;
+  padding: 0;
+  margin: 0 0 1rem;
+}
+
+.filter-pill {
+  padding: 0.4rem 1rem;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.filter-pill:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.filters input[type="radio"]:checked + .filter-pill {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.filters input[type="radio"]:focus-visible + .filter-pill {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   7. Lista de tareas
+   -------------------------------------------------------------------------- */
+.todo-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.todo-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.65rem 0.8rem;
+  background: var(--color-item);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  animation: item-in 0.18s ease-out;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.todo-item:hover {
+  border-color: color-mix(in srgb, var(--color-accent) 45%, var(--color-border));
+}
+
+.todo-toggle {
+  width: 1.2rem;
+  height: 1.2rem;
+  margin: 0;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+
+.todo-text {
+  overflow-wrap: anywhere;
+  padding: 0.1rem 0.2rem;
+  border-radius: 6px;
+  cursor: text;
+  transition: color 0.15s ease, opacity 0.15s ease;
+}
+
+.todo-item.is-completed .todo-text {
+  color: var(--color-muted);
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+  opacity: 0.8;
+}
+
+.icon-button {
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1;
+  padding: 0.4rem;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
+}
+
+.icon-button:hover {
+  opacity: 1;
+  background: color-mix(in srgb, var(--color-accent) 14%, transparent);
+  transform: scale(1.08);
+}
+
+.todo-delete:hover {
+  background: color-mix(in srgb, var(--color-danger) 16%, transparent);
+}
+
+.todo-editor {
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  background: var(--color-field);
+  border: 2px solid var(--color-accent);
+  border-radius: 8px;
+  padding: 0.35rem 0.5rem;
+  outline: none;
+  box-shadow: var(--ring);
+}
+
+.empty-state {
+  margin: 0;
+  padding: 1.5rem 1rem;
+  text-align: center;
+  color: var(--color-muted);
+  border: 1.5px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: 0.95rem;
+}
+
+/* --------------------------------------------------------------------------
+   8. Pie de la lista: contador + limpiar completadas
+   -------------------------------------------------------------------------- */
+.list-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px dashed var(--color-border);
+}
+
+.counter {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.counter-number {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.btn-ghost {
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-muted);
+  background: transparent;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  padding: 0.45rem 0.95rem;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  color: var(--color-danger);
+  border-color: var(--color-danger);
+  background: color-mix(in srgb, var(--color-danger) 10%, transparent);
+}
+
+.btn-ghost:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* --------------------------------------------------------------------------
+   9. Utilidades, animaciones y adaptaciones
+   -------------------------------------------------------------------------- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.noscript-warning {
+  width: min(680px, 100%);
+  margin: 1rem auto;
+  padding: 1rem;
+  text-align: center;
+  border-radius: var(--radius-md);
+  color: var(--color-warning-text);
+  background: var(--color-warning-bg);
+}
+
+@keyframes item-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 520px) {
+  .todo-form {
+    flex-wrap: wrap;
+  }
+
+  .todo-form input[type="text"] {
+    flex-basis: 100%;
+  }
+
+  .btn-primary {
+    flex: 1;
+  }
+
+  .todo-item {
+    gap: 0.5rem;
+    padding: 0.6rem 0.65rem;
+  }
+
+  .list-footer {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+}
