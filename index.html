@@ -9,10 +9,10 @@
   <meta name="theme-color" content="#0d1220" media="(prefers-color-scheme: dark)">
   <title>Todo App Pro — Lista de tareas</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✅</text></svg>">
-  <!-- Rutas SIEMPRE relativas (./): el sitio funciona igual en la raíz de un
-       dominio o en una subcarpeta de GitHub Pages (usuario.github.io/repo/). -->
+  <!-- Rutas SIEMPRE relativas (./): funciona en la raíz o en una subcarpeta de GitHub Pages. -->
   <link rel="stylesheet" href="./styles.css">
-  <script type="module" src="./dist/main.js"></script>
+  <!-- Script clásico (defer): funciona incluso abriendo index.html con doble clic (file://). -->
+  <script src="./dist/main.js" defer></script>
 </head>
 <body>
   <header class="app-header">
@@ -41,6 +41,10 @@
       <p id="storage-warning" class="storage-warning" role="status" hidden>
         ⚠️ El almacenamiento local no está disponible en este navegador: los cambios
         no se conservarán al recargar la página.
+      </p>
+      <p id="boot-error" class="storage-warning" role="alert" hidden>
+        ⚠️ La app no arrancó: falta <code>dist/main.js</code>. Copia ese archivo (el compilado que te entregué)
+        o ejecuta <code>npm install</code> y <code>npm run build</code>.
       </p>
     </section>
 
@@ -86,5 +90,15 @@
   <noscript>
     <p class="noscript-warning">Esta aplicación necesita JavaScript para funcionar. Actívalo en tu navegador.</p>
   </noscript>
+
+  <script>
+    // Diagnóstico visible: si el bundle no arrancó, avisa en pantalla (nunca falla en silencio).
+    window.addEventListener('load', function () {
+      if (document.documentElement.dataset.appReady !== '1') {
+        var el = document.getElementById('boot-error');
+        if (el) el.hidden = false;
+      }
+    });
+  </script>
 </body>
 </html>
