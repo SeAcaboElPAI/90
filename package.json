@@ -1,0 +1,30 @@
+{
+  "name": "todo-app-pro",
+  "version": "1.0.0",
+  "description": "Lista de tareas profesional con TypeScript estricto, arquitectura por capas y despliegue automático en GitHub Pages.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "typecheck": "tsc --noEmit",
+    "clean": "node --input-type=commonjs -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
+    "start": "npx --yes serve@14 ."
+  },
+  "keywords": [
+    "todo",
+    "typescript",
+    "strict",
+    "github-pages",
+    "arquitectura-por-capas",
+    "accesibilidad"
+  ],
+  "homepage": "https://seacaboelpai.github.io/90/",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "typescript": "~5.6.3"
+  }
+}
